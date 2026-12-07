@@ -4,7 +4,7 @@
 
 **[Watch the full demo video (MP4)](https://matthew-uhlar.github.io/Portfolio/demos/ai-project-management-assistant-demo.mp4)** | Sign in, move work across the sprint board with drag and drop, add a backlog item, then have the AI assistant generate user stories, review risk and summarize the sprint.
 
-I built this project to combine my software development background with the project management and Agile work I have done. The application gives a team one place to manage projects, organize a backlog, move work through a board and use an AI assistant for some of the repetitive planning work.
+I built this project to combine my software development background with the project management and Agile work I have done. The application gives a team one place to manage projects, organize a backlog, move work through a board and use an AI assistant for some of the repetitive planning work. Project teams at Prestige Construction Colorado use it day to day to plan, assign and track their work.
 
 The AI features are intentionally practical. It can turn a rough feature idea into user stories, suggest story points, summarize a sprint and point out common project risks. With an Anthropic API key the assistant answers using Claude. Without one it uses a built-in rules engine, so every feature works with no paid account.
 
