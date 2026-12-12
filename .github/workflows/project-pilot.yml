@@ -13,17 +13,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   record:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Build Spring and React with PostgreSQL
         working-directory: projects/ai-project-management-assistant
         run: docker compose up -d --build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Prepare browser
         run: |
           pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium >/dev/null
+          python -m playwright install --with-deps chromium
           sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null
       - name: Record and verify field workflow
         run: |

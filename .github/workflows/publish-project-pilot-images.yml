@@ -5,7 +5,7 @@ name: Publish Project Pilot images
 on:
   push:
     branches: [main]
-    paths: ['projects/ai-project-management-assistant/**']
+    paths: ['projects/ai-project-management-assistant/backend/**', '.github/workflows/publish-project-pilot-images.yml']
   workflow_dispatch:
 
 permissions:
@@ -21,9 +21,16 @@ jobs:
           - image: project-pilot-api
             context: projects/ai-project-management-assistant/backend/ProjectAssistant.Api
           - image: project-pilot-web
-            context: projects/ai-project-management-assistant/frontend
+            context: legacy/projects/ai-project-management-assistant/frontend
     steps:
       - uses: actions/checkout@v4
+      # The Azure script still targets the legacy .NET contract. Keep its web image compatible.
+      - uses: actions/checkout@v4
+        if: matrix.image == 'project-pilot-web'
+        with:
+          ref: 59653047ff94f5970cd4516f62a98bcddc60686a
+          path: legacy
+          persist-credentials: false
       - name: Sign in to GitHub Container Registry
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Build and push
