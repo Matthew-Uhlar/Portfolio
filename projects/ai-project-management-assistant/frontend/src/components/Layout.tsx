@@ -15,7 +15,7 @@ export default function Layout() {
         <div>
           <div className="brand-mark">PP</div>
           <h1>Project Pilot</h1>
-          <p className="muted sidebar-copy">Planning tools that help the team spend less time on busywork.</p>
+          <p className="muted sidebar-copy">Construction operations</p>
         </div>
 
         <nav>
@@ -32,6 +32,7 @@ export default function Layout() {
       </aside>
 
       <main className="main-content">
+        <div className="ribbon">Eastlake Commons &nbsp; / &nbsp; Sprint 18 <span>Sample workspace</span></div>
         <Outlet />
       </main>
     </div>

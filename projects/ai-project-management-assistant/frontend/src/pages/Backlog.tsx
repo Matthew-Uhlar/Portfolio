@@ -6,6 +6,7 @@ import type { Priority, WorkItem } from '../types'
 export default function Backlog() {
   const { project } = useProject()
   const [items, setItems] = useState<WorkItem[]>([])
+  const [owner,setOwner]=useState('Eli Park')
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [priority, setPriority] = useState<Priority>('Medium')
@@ -21,7 +22,7 @@ export default function Backlog() {
     event.preventDefault()
     if (!project) return
 
-    await api<WorkItem>('/work-items', {
+    try { await api<WorkItem>('/work-items', {
       method: 'POST',
       body: JSON.stringify({
         projectId: project.id,
@@ -32,10 +33,11 @@ export default function Backlog() {
         status: 'Backlog',
         priority,
         storyPoints: points,
-        assignee: ''
+        assignee: owner
       })
     })
 
+    } catch { window.alert('Could not save. Check the fields and your session.'); return }
     setTitle('')
     setDescription('')
     load()
@@ -47,12 +49,12 @@ export default function Backlog() {
         <div>
           <span className="eyebrow">Future work</span>
           <h2>Backlog</h2>
-          <p>Keep upcoming work clear enough that the team can actually plan it.</p>
+          <p>Assign upcoming site work and move approved items into the sprint.</p>
         </div>
       </header>
 
       <section className="backlog-layout">
-        <form className="panel form-stack" onSubmit={addItem}>
+        {localStorage.getItem("role")==="Admin" && <form className="panel form-stack" onSubmit={addItem}>
           <h3>Add a work item</h3>
           <label>
             Title
@@ -79,8 +81,11 @@ export default function Backlog() {
               </select>
             </label>
           </div>
+          <label>Owner<select value={owner} onChange={e=>setOwner(e.target.value)}>
+            {['Eli Park','Maya Reed','Noah Diaz','Avery Chen'].map(n=><option key={n}>{n}</option>)}
+          </select></label>
           <button className="primary-button">Add to backlog</button>
-        </form>
+        </form>}
 
         <div className="list-stack">
           {items.filter(item => item.status === 'Backlog').map(item => (
@@ -88,7 +93,11 @@ export default function Backlog() {
               <div>
                 <span className={`priority ${item.priority.toLowerCase()}`}>{item.priority}</span>
                 <h3>{item.title}</h3>
-                <p>{item.description}</p>
+                <p>{item.description}</p><small>{item.assignee}</small>
+                <button className="promote" onClick={async()=>{
+                  await api('/work-items/'+item.id+'/status',{method:'PATCH',body:JSON.stringify({status:'Ready'})})
+                  load()
+                }}>Add to sprint →</button>
               </div>
               <strong>{item.storyPoints} points</strong>
             </article>

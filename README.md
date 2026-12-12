@@ -8,7 +8,7 @@ Software developer in Austin, TX (open to remote) with a BS in Computer Science 
 
 | Project | What it is | Stack | Demo |
 | --- | --- | --- | --- |
-| [Project Pilot: AI Project Management Assistant](projects/ai-project-management-assistant/) | Agile planning tool with a Kanban board and an AI assistant that drafts stories, points, risks and sprint summaries. Used day to day by project teams at Prestige Construction Colorado | C#, ASP.NET Core 8, EF Core, React, TypeScript, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/ai-project-management-assistant-demo.mp4) |
+| [Project Pilot: AI Project Management Assistant](projects/ai-project-management-assistant/) | Construction sprint planning, work assignments and an activity log with a fictional team | Java 21, Spring Boot, Spring Security, React, TypeScript, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/ai-project-management-assistant-demo.mp4) |
 | [SupportFlow Help Desk](projects/supportflow-helpdesk/) | Help desk with a React frontend, employee, technician and admin roles, status workflows, internal notes, audit history and reporting | Java 21, Spring Boot 3, Spring Security, JPA, PostgreSQL, JUnit 5, React, TypeScript | [Video](https://matthew-uhlar.github.io/Portfolio/demos/supportflow-helpdesk-demo.mp4) |
 | [Response Grid: Emergency Response Platform](projects/emergency-response-platform/) | Real-time dispatch app with live updates over SignalR | C#, ASP.NET Core 8, SignalR, React, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/emergency-response-platform-demo.mp4) |
 | [SignalReady](https://github.com/Matthew-Uhlar/signalready) | Predictive maintenance modeling studio (ABB Accelerator Hackathon 2026) | Python, scikit-learn, pandas, Streamlit | [Video](https://matthew-uhlar.github.io/Portfolio/demos/signalready-demo.mp4) |
@@ -40,4 +40,4 @@ Demos are recorded by the [Record project demos](.github/workflows/record-demos.
 
 ## About this work
 
-Project Pilot is in daily use by project teams at Prestige Construction Colorado. The other projects here are portfolio builds rather than claims of production deployments. I used AI assistance during development and review. The source, tests and documented limitations are here so the work can be evaluated directly.
+The Project Pilot walkthrough uses a sample construction workspace. The other projects here are portfolio builds rather than claims of production deployments. I used AI assistance during development and review. The source, tests and documented limitations are here so the work can be evaluated directly.

@@ -1,0 +1,68 @@
+name: Publish Project Pilot walkthrough
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/project-pilot.yml'
+      - 'projects/ai-project-management-assistant/**'
+permissions:
+  contents: read
+concurrency:
+  group: record-demos
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Spring and React with PostgreSQL
+        working-directory: projects/ai-project-management-assistant
+        run: docker compose up -d --build
+      - name: Prepare browser
+        run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core >/dev/null
+      - name: Record and verify field workflow
+        run: |
+          python .github/demo/record.py ai-project-management-assistant out
+          ffprobe -v error -show_entries format=duration,size out/*.mp4
+          test -s out/ai-project-management-assistant-demo.gif
+      - if: failure()
+        working-directory: projects/ai-project-management-assistant
+        run: docker compose logs --tail=80
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot-video
+          path: out/
+  publish:
+    needs: record
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pilot-video
+          path: out
+      - name: Replace only the Project Pilot video and preview
+        run: |
+          cp out/ai-project-management-assistant-demo.{mp4,gif} demos/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demos/ai-project-management-assistant-demo.{mp4,gif}
+          git diff --cached --quiet || (git commit -m "Refresh Project Pilot walkthrough from the Spring Boot app" && git push)
+          mkdir public-site
+          cp showcase/index.html showcase/portfolio.css public-site/
+          cp -r demos public-site/demos
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-site
+      - uses: actions/deploy-pages@v4

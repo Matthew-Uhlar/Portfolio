@@ -123,7 +123,7 @@ export default function Assistant() {
               rows={5}
               value={idea}
               onChange={event => setIdea(event.target.value)}
-              placeholder="Example: Let staff scan a QR code to update inventory from a phone"
+              placeholder="Example: Route field photos to the site superintendent for approval"
               required
             />
             <button className="primary-button" disabled={busy === 'stories'}>

@@ -21,11 +21,13 @@ export default function Board() {
   }, [project])
 
   async function move(item: WorkItem, status: WorkStatus) {
+    try {
     const updated = await api<WorkItem>(`/work-items/${item.id}/status`, {
       method: 'PATCH',
       body: JSON.stringify({ status })
     })
     setItems(current => current.map(existing => existing.id === updated.id ? updated : existing))
+    } catch { window.alert("Could not save this move. Please reload and sign in again.") }
   }
 
   return (
@@ -34,7 +36,7 @@ export default function Board() {
         <div>
           <span className="eyebrow">Current sprint</span>
           <h2>Sprint Board</h2>
-          <p>Move work forward as the team makes progress.</p>
+          <p>Level 3 fit-out · Drag a card or select its next stage.</p>
         </div>
       </header>
 
@@ -64,11 +66,15 @@ export default function Board() {
               >
                 <div className="card-topline">
                   <span className={`priority ${item.priority.toLowerCase()}`}>{item.priority}</span>
-                  <strong>{item.storyPoints} pts</strong>
+                  <small>EC-{item.id} · {item.storyPoints} pts</small>
                 </div>
                 <h4>{item.title}</h4>
                 <p>{item.description}</p>
-                <small>{item.assignee || 'Unassigned'}</small>
+                <div className="card-topline"><small>{item.assignee || 'Unassigned'}</small>
+                  <small>{item.dueDate && new Date(item.dueDate+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></div>
+                <select aria-label={'Stage for '+item.title} value={item.status} onChange={e=>move(item,e.target.value as WorkStatus)}>
+                  {columns.map(c=><option key={c.status} value={c.status}>{c.label}</option>)}
+                </select>
               </article>
             ))}
           </div>

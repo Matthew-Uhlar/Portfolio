@@ -151,3 +151,50 @@ button:disabled { opacity: .6; cursor: not-allowed; }
   .login-intro h1 { font-size: 3rem; }
   .login-card { margin: 24px; }
 }
+
+/* Eastlake field workspace */
+:root{color:#142e39;background:#f4f7f8;font-size:15px}
+.sidebar,.login-page{background:#102d37}
+.login-page{background-image:linear-gradient(120deg,#102d37 38%,#165650)}
+.login-intro{background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px}
+.brand-mark{background:#e9ad53;color:#102d37;border-radius:7px}
+.sidebar-copy,.link-button{color:#bdd0d1}
+.sidebar{padding:32px 22px}
+nav a{font-weight:600;font-size:.94rem}
+nav a.active,nav a:hover{background:#20505a;box-shadow:inset 3px 0 #efb55c;border-radius:5px}
+.main-content{padding:0 3vw 64px;min-width:0}
+.ribbon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 0;margin-bottom:26px;border-bottom:1px solid #d5dfe2;font-size:.87rem;color:#49636c;font-weight:600}
+.ribbon span,.review{padding:5px 9px;background:#e1efeb;color:#14635b;font-size:.8rem;border-radius:5px}
+.eyebrow{color:#087468}
+.primary-button,.primary-button:hover{background:#086b61;color:white;text-decoration:none;border-radius:7px;font-weight:600}
+.primary-button:hover{background:#054f47}
+.page-header{align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.page-header h2,.login-intro h1{letter-spacing:-.04em}
+.metric-card,.panel,.work-card{border:1px solid #dce5e7;border-radius:10px;box-shadow:0 2px 4px #12263606}
+.metric-card{border-top:3px solid #667e98;padding:17px 20px}
+.metric-card:nth-child(2){border-top-color:#4284b4}
+.metric-card:nth-child(3){border-top-color:#da9436}
+.metric-card:nth-child(4){border-top-color:#168474}
+.panel{padding:20px;min-width:0}
+.panel h3{margin:0 0 10px}
+.taskrow,.person{display:flex;align-items:center;gap:10px;padding:12px 0}
+.taskrow{justify-content:space-between;border-top:1px solid #edf0f2;color:inherit;text-decoration:none}
+.taskrow:hover{color:#086b61}
+.taskrow small{display:block;margin-top:5px;color:#60747f}
+.person{padding:7px 0}
+.person i{border-radius:50%;background:#e8eff5;color:#34516a;font:bold .74rem system-ui;padding:8px}
+.person:nth-child(even) i{background:#f8edd9;color:#81531c}
+progress{accent-color:#138574;width:100%;height:13px}
+.person progress{margin-left:auto;width:36%}
+.changes{margin-top:18px}
+.promote{border:none;color:#086b61;background:#e1efeb;padding:7px;margin-left:10px;border-radius:5px}
+.board{gap:12px}
+.board-column{padding:10px;border-radius:9px;background:#e7edef}
+.column-header{font-size:.85rem}
+.work-card{padding:13px;cursor:grab;overflow-wrap:anywhere}
+.work-card p{font-size:.84rem;margin:5px 0 12px}
+.work-card small{color:#526c76;font-size:.76rem}
+.work-card select{padding:5px;font-size:.8rem;margin-top:10px;background:#f5f8f9;color:#294958}
+@media(min-width:761px){.app-shell{grid-template-columns:212px minmax(0,1fr)}}
+@media(min-width:1120px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{padding:14px}.sidebar h1,.sidebar .brand-mark{display:inline-block;margin:0 8px 0 0}.sidebar .brand-mark{padding:10px}.sidebar-copy{display:none}.profile{display:flex;justify-content:space-between}.person progress{width:24%}}

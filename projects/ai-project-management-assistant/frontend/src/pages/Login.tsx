@@ -42,12 +42,12 @@ export default function Login() {
       <section className="login-intro">
         <div className="brand-mark large">PP</div>
         <h1>Project Pilot</h1>
-        <p>Manage the work. Use AI where it actually saves time.</p>
+        <p>Construction operations / Eastlake Commons</p>
       </section>
 
       <form className="login-card" onSubmit={submit}>
-        <h2>Welcome back</h2>
-        <p className="muted">Use the demo account or sign in with your own credentials.</p>
+        <h2>Site sign-in</h2>
+        <p className="muted">Sample workspace · Fictional team and project data</p>
 
         <label>
           Email

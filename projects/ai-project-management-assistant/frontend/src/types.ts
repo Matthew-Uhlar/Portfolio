@@ -28,6 +28,7 @@ export type WorkItem = {
   status: WorkStatus
   priority: Priority
   storyPoints: number
+  dueDate?: string
   assignee: string
 }
 
