@@ -365,6 +365,34 @@ async def prestige(p, r):
     await r.cap('Prestige Construction website  |  HTML5, CSS3, JavaScript, jQuery, PHP  |  ' + GH, 3000)
 
 
+# ---------------------------------------------------------------- static evidence page
+async def url_shortener(p, r):
+    U = 'http://localhost:8078/Evidence/Review.html'
+    await p.goto(U); await p.wait_for_timeout(800)
+    await r.cap('Agentic URL Shortener: a plain-English request becomes a tested, approved code change', 3500)
+    async def section(link_text, caption, summary=None, dy=300, steps=5, hold=2000):
+        await r.cap(caption, 0)
+        await r.click(p.locator('a', has_text=link_text).first, 800)
+        if summary: await r.click(p.locator('summary', has_text=summary).first, 800)
+        await r.scroll(dy, steps); await p.wait_for_timeout(hold)
+    async def live():
+        await section('Live workflow', 'Live workflow: 14 tasks, 30 compatibility checks, isolated promotion and smoke test', hold=1800)
+        await r.cap('The planner asks clarifying questions before any code is written', 0)
+        await r.click(p.locator('summary', has_text='Four questions').first, 2600)
+        await r.cap('Confirmed acceptance criteria and the generated controller, tests and docs', 0)
+        await r.click(p.locator('summary', has_text='Six acceptance criteria').first, 800)
+        await r.scroll(500, 6); await p.wait_for_timeout(1500)
+        await r.cap('A PostgreSQL-backed task graph runs independent tasks in parallel, then waits for two signed decisions', 0)
+        await r.click(p.locator('summary', has_text='Task dependencies').first, 800)
+        await r.scroll(500, 6); await p.wait_for_timeout(2200)
+    await step(p, 'live workflow', live())
+    await step(p, 'changed requirement', section('Changed requirement', 'Changed requirement: a new request after review stops the run and needs fresh approval', dy=350, hold=2200))
+    await step(p, 'scenarios', section('Three scenarios', 'Three scenarios: greenfield, brownfield and an ambiguous "make links safer" request', dy=400, hold=2600))
+    await step(p, 'replanning', section('Replanning', 'Replanning reruns only the affected tasks and refuses the outdated approval', steps=4, hold=2200))
+    await step(p, 'recovery', section('Recovery', 'Recovery: injected failures trigger a bounded retry, a fallback and a rollback path', steps=4, hold=2400))
+    await step(p, 'check', section('Check the evidence', 'Every record can be re-verified offline from the reviewer ZIP', dy=0, steps=1, hold=2600))
+
+
 # ---------------------------------------------------------------- terminal demos
 def sentinelhash():
     d = os.path.join(ROOT, 'projects/sentinelhash')
@@ -552,6 +580,13 @@ async def main():
         await wait_for_http('http://localhost:8077/index.html'); await record(BASE, prestige); srv.terminate()
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', BASE + '.mp4', '-vf',
                         'fps=5,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=5', BASE + '.gif'], check=True)
+    elif NAME == 'agentic-url-shortener':
+        # Records the offline evidence page shipped in the project's reviewer release ZIP.
+        d = '/tmp/url-shortener-reviewer'
+        srv = bg('python3 -m http.server 8078', cwd=d)
+        await wait_for_http('http://localhost:8078/Evidence/Review.html'); await record(BASE, url_shortener); srv.terminate()
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', BASE + '.mp4', '-vf',
+                        'fps=5,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', BASE + '.gif'], check=True)
     else:
         {'sentinelhash': sentinelhash, 'support-ticket-api': ticket_api, 'dependency-lens': dependency_lens, 'csc500': csc500,
          'csc500-shopping-cart': csc500_cart, 'signal-siege': signal_siege, 'signalready': signalready}[NAME]()
