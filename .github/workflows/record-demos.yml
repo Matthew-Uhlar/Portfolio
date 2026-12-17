@@ -57,6 +57,7 @@ jobs:
           - { name: csc500 }
           - { name: csc500-shopping-cart }
           - { name: signalready }
+          - { name: agentic-url-shortener }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,6 +83,11 @@ jobs:
           git clone -q --depth 1 https://github.com/Matthew-Uhlar/CSC500 /tmp/CSC500
           git clone -q --depth 1 https://github.com/Matthew-Uhlar/CSC500-Portfolio /tmp/CSC500-Portfolio
           git clone -q --depth 1 https://github.com/Matthew-Uhlar/SeptHackathon2026 /tmp/SeptHackathon2026
+      - name: Fetch the URL shortener reviewer release
+        if: matrix.name == 'agentic-url-shortener'
+        run: |
+          curl -fsSL -o /tmp/reviewer.zip https://github.com/Matthew-Uhlar/agentic-url-shortener/releases/latest/download/Agentic-URL-Shortener-Reviewer.zip
+          mkdir -p /tmp/url-shortener-reviewer && unzip -q /tmp/reviewer.zip -d /tmp/url-shortener-reviewer
       - name: Record demo
         run: python .github/demo/record.py ${{ matrix.name }} out
       - name: Application logs
