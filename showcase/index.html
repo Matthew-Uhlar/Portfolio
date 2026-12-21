@@ -21,8 +21,13 @@
         <p class="cta"><a class="button" href="#projects">See the demos</a><a class="button ghost" href="mailto:mattuhlar@gmail.com">Get in touch</a></p>
       </section>
       <section id="projects">
-        <div class="section-heading"><h2>Featured projects</h2><span>Every project has a recorded demo</span></div>
+        <div class="section-heading"><h2>Featured projects</h2><span>Every project has a recorded or live demo</span></div>
         <div class="grid">
+      <article class="card">
+        <a class="thumb" href="https://ca-iotsentinel-demo-dashboard.victoriousground-8dc2fc1f.westus3.azurecontainerapps.io" aria-label="Open the IoT Sentinel live demo on Azure"><img src="demos/iot-sentinel-preview.svg" alt="IoT Sentinel architecture: home devices, a Python discovery agent, an Azure platform with a guardrailed AI agent and an approval dashboard" loading="lazy" /><span class="play">Live demo</span></a>
+        <div class="body"><p class="kicker">Agentless home network security</p><h3>IoT Sentinel</h3><p>Finds and fingerprints every device on a home network without installing anything on them. A Spring Boot platform scores risk, a guardrailed AI agent investigates risky devices with read-only tools and NVD CVE lookups and devices are isolated only after admin approval, with one-click undo. The public demo runs on Azure with synthetic data only.</p><ul class="tags"><li>Java 21</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Python</li><li>Azure Service Bus</li><li>Azure Container Apps</li><li>Bicep</li></ul>
+          <p class="links"><a href="https://ca-iotsentinel-demo-dashboard.victoriousground-8dc2fc1f.westus3.azurecontainerapps.io">Live demo</a><a href="https://github.com/Matthew-Uhlar/iot-sentinel">Source code</a></p></div>
+      </article>
       <article class="card">
         <a class="thumb" href="demos/agentic-url-shortener-demo.mp4" aria-label="Watch the Agentic URL Shortener demo video"><img src="demos/agentic-url-shortener-demo.gif" alt="Animated preview of the Agentic URL Shortener evidence walkthrough" loading="lazy" /><span class="play">Watch demo</span></a>
         <div class="body"><p class="kicker">Agentic software delivery</p><h3>Agentic URL Shortener</h3><p>Turns a plain-English change request into a tested code change. It asks clarifying questions, builds and tests the patch in an isolated worker and runs a PostgreSQL task graph with parallel steps, retries and two signed approvals before promotion. Every record can be re-checked offline.</p><ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Python</li><li>Claude API</li><li>Codex</li><li>GitHub Actions</li></ul>

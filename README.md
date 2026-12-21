@@ -2,12 +2,13 @@
 
 **[Live portfolio site with demo videos](https://matthew-uhlar.github.io/Portfolio/)** | [LinkedIn](https://www.linkedin.com/in/matthew-uhlar-ssm-92623617a) | [GitHub profile](https://github.com/Matthew-Uhlar)
 
-Software developer in Austin, TX (open to remote) with a BS in Computer Science and an MS in AI and Machine Learning in progress. I build full stack applications with C# and ASP.NET Core, Java and Spring Boot and React with TypeScript on PostgreSQL. Every project below has a recorded demo so you can see it working before you clone anything.
+Software developer in Austin, TX (open to remote) with a BS in Computer Science and an MS in AI and Machine Learning in progress. I build full stack applications with C# and ASP.NET Core, Java and Spring Boot and React with TypeScript on PostgreSQL. Every project below has a recorded or live demo so you can see it working before you clone anything.
 
 ## Featured projects
 
 | Project | What it is | Stack | Demo |
 | --- | --- | --- | --- |
+| [IoT Sentinel](https://github.com/Matthew-Uhlar/iot-sentinel) | Agentless home network visibility: a subnet-locked Python agent discovers and fingerprints devices, a Spring Boot platform on Azure scores risk, a guardrailed AI agent investigates with read-only tools and NVD CVE lookups and devices are isolated only after admin approval, with one-click undo | Java 21, Spring Boot 3, PostgreSQL, React, TypeScript, Python, Azure Service Bus, Container Apps, Key Vault, Bicep | [Live demo](https://ca-iotsentinel-demo-dashboard.victoriousground-8dc2fc1f.westus3.azurecontainerapps.io) (synthetic data) |
 | [Agentic URL Shortener](https://github.com/Matthew-Uhlar/agentic-url-shortener) | Takes a plain-English change request through clarifying questions, an isolated build and test worker and a PostgreSQL task graph with retries, fallback and two signed approvals before promotion | Java 21, Spring Boot, PostgreSQL, Python, Claude API, Codex, GitHub Actions | [Video](https://matthew-uhlar.github.io/Portfolio/demos/agentic-url-shortener-demo.mp4) |
 | [Project Pilot: AI Project Management Assistant](projects/ai-project-management-assistant/) | Construction sprint planning, work assignments and an activity log with a fictional team | Java 21, Spring Boot, Spring Security, React, TypeScript, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/ai-project-management-assistant-demo.mp4) |
 | [SupportFlow Help Desk](projects/supportflow-helpdesk/) | Help desk with a React frontend, employee, technician and admin roles, status workflows, internal notes, audit history and reporting | Java 21, Spring Boot 3, Spring Security, JPA, PostgreSQL, JUnit 5, React, TypeScript | [Video](https://matthew-uhlar.github.io/Portfolio/demos/supportflow-helpdesk-demo.mp4) |
