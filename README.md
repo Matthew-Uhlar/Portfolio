@@ -1,6 +1,6 @@
 # Matthew Uhlar | Software Portfolio
 
-**[Live portfolio site with demo videos](https://matthew-uhlar.github.io/Portfolio/)** | [LinkedIn](https://www.linkedin.com/in/matthew-uhlar-ssm-92623617a) | [GitHub profile](https://github.com/Matthew-Uhlar)
+**[Live portfolio site with demo videos](https://matthew-uhlar.github.io/Portfolio/)** | [LinkedIn](https://www.linkedin.com/in/matthew-uhlar/) | [GitHub profile](https://github.com/Matthew-Uhlar)
 
 Software developer in Austin, TX (open to remote) with a BS in Computer Science and an MS in AI and Machine Learning in progress. I build full stack applications with C# and ASP.NET Core, Java and Spring Boot and React with TypeScript on PostgreSQL. Every project below has a recorded or live demo so you can see it working before you clone anything.
 
@@ -13,7 +13,7 @@ Software developer in Austin, TX (open to remote) with a BS in Computer Science 
 | [Project Pilot: AI Project Management Assistant](projects/ai-project-management-assistant/) | Construction sprint planning, work assignments and an activity log with a fictional team | Java 21, Spring Boot, Spring Security, React, TypeScript, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/ai-project-management-assistant-demo.mp4) |
 | [SupportFlow Help Desk](projects/supportflow-helpdesk/) | Help desk with a React frontend, employee, technician and admin roles, status workflows, internal notes, audit history and reporting | Java 21, Spring Boot 3, Spring Security, JPA, PostgreSQL, JUnit 5, React, TypeScript | [Video](https://matthew-uhlar.github.io/Portfolio/demos/supportflow-helpdesk-demo.mp4) |
 | [Response Grid: Emergency Response Platform](projects/emergency-response-platform/) | Real-time dispatch app with live updates over SignalR | C#, ASP.NET Core 8, SignalR, React, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/emergency-response-platform-demo.mp4) |
-| [SignalReady](https://github.com/Matthew-Uhlar/signalready) | Predictive maintenance modeling studio (ABB Accelerator Hackathon 2026) | Python, scikit-learn, pandas, Streamlit | [Video](https://matthew-uhlar.github.io/Portfolio/demos/signalready-demo.mp4) |
+| [SignalReady](https://github.com/Matthew-Uhlar/signalready-studio) | Predictive maintenance modeling studio (ABB Accelerator Hackathon 2026) | Python, scikit-learn, pandas, Streamlit | [Video](https://matthew-uhlar.github.io/Portfolio/demos/signalready-demo.mp4) |
 | [StockPilot: Enterprise Inventory System](projects/enterprise-inventory-system/) | Inventory, asset tracking and purchase request approvals | C#, ASP.NET Core 8, React, TypeScript, PostgreSQL, Docker | [Video](https://matthew-uhlar.github.io/Portfolio/demos/enterprise-inventory-system-demo.mp4) |
 | [SentinelHash](projects/sentinelhash/) | File integrity monitor that catches added, modified and deleted files | Rust, Rayon, Serde, Clap | [Video](https://matthew-uhlar.github.io/Portfolio/demos/sentinelhash-demo.mp4) |
 
